@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-background: #F1F2ED;
+  --color-surface: #FFFFFF;
+  --color-alt: #F6F7F3;
+  --color-border: #DCDFE3;
+  --color-primary: #1B1F2B;
+  --color-muted: #6B7280;
+  --color-brass: #B8862E;
+  --color-signal: #3E63C2;
+  --color-sage: #3F7A54;
+  --color-offline: #9AA0AB;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+:root {
+  color: #1B1F2B;
+  background-color: #F1F2ED;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #F1F2ED;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}

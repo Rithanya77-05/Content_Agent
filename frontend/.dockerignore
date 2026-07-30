@@ -1,0 +1,15 @@
+# Dependencies — installed fresh inside the image
+node_modules/
+
+# Build output — rebuilt inside the image
+dist/
+
+# Local env files — values injected via build args
+.env
+.env.local
+.env.*.local
+
+# Dev tooling
+.git/
+.gitignore
+README.md
