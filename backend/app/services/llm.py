@@ -41,7 +41,7 @@ _manager: GroqKeyManager = GroqKeyManager(settings.groq_api_keys)
 def chat_completion(
     system_prompt: str,
     user_prompt: str,
-    model: str = "llama-3.3-70b-versatile",
+    model: str = "qwen/qwen3.8-27b",
     temperature: float = 0.0,
 ) -> str:
     """

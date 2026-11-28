@@ -27,4 +27,4 @@ def build_user_prompt(
         "generated_content": generated_content,
         "seo_optimized_content": seo_optimized_content,
     }
-    return json.dumps(payload, indent=2)
+    return json.dumps(payload, indent=0, separators=(",", ":"))

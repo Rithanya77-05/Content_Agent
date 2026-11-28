@@ -1,6 +1,6 @@
 # Autonomous Content Studio — Backend
 
-A production-ready FastAPI backend foundation for a multi-agent AI system that transforms a product update into a complete marketing package.
+A FastAPI backend for a seven-agent AI system that transforms a product description into a complete marketing package.
 
 ---
 
@@ -17,10 +17,8 @@ backend/
 │   │   ├── logging.py      # Reusable logger factory
 │   │   ├── exceptions.py   # Global exception handlers
 │   │   └── constants.py    # App-wide constants
-│   ├── agents/             # AI agents (Phase 2+)
-│   ├── services/           # Business logic and orchestration
-│   ├── schemas/            # Pydantic request/response models
-│   ├── utils/              # Shared utility functions
+│   ├── agents/             # Agent framework, prompts, schemas, and seven agents
+│   ├── services/           # Groq client, key rotation, and shared services
 │   └── main.py             # App factory and entry point
 ├── tests/                  # Pytest test suite
 ├── .env.example            # Environment variable template
@@ -37,10 +35,8 @@ backend/
 | `api/routes/` | One route file per domain (system, content, agents, etc.) |
 | `api/router.py` | Single place that registers all routers into the app |
 | `core/` | Infrastructure concerns: config, logging, error handling |
-| `agents/` | Specialized AI agents (Phase 2) |
-| `services/` | Orchestration and business logic between agents |
-| `schemas/` | Pydantic models for all API inputs and outputs |
-| `utils/` | Pure helper functions with no business logic |
+| `agents/` | Specialized content-generation agents and shared execution framework |
+| `services/` | Shared integrations: Groq chat completions and rate-limit-aware key rotation |
 | `tests/` | All test files mirroring the app structure |
 
 ---
@@ -54,7 +50,7 @@ venv\Scripts\activate        # Windows
 # source venv/bin/activate   # macOS/Linux
 
 pip install -r requirements.txt
-cp .env.example .env
+copy .env.example .env
 ```
 
 ---
@@ -78,7 +74,10 @@ Interactive docs: http://127.0.0.1:8000/docs
 | `APP_NAME` | Application display name | `Autonomous Content Studio` |
 | `APP_VERSION` | Current version | `0.1.0` |
 | `LOG_LEVEL` | Logging verbosity (`DEBUG`, `INFO`, `WARNING`, `ERROR`) | `INFO` |
-| `OPENAI_API_KEY` | OpenAI API key (used in Phase 2) | — |
+| `GROQ_API_KEY` | Groq API key | — |
+| `GROQ_API_KEY_1`–`GROQ_API_KEY_10` | Optional additional keys for automatic rotation on rate limits | — |
+
+Set at least one Groq key in `backend/.env` before running content-generation requests.
 
 ---
 

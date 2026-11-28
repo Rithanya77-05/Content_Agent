@@ -9,7 +9,17 @@ services:
       APP_NAME: ${APP_NAME:-Autonomous Content Studio}
       APP_VERSION: ${APP_VERSION:-0.1.0}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
-      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_API_KEY_1: ${GROQ_API_KEY_1:-}
+      GROQ_API_KEY_2: ${GROQ_API_KEY_2:-}
+      GROQ_API_KEY_3: ${GROQ_API_KEY_3:-}
+      GROQ_API_KEY_4: ${GROQ_API_KEY_4:-}
+      GROQ_API_KEY_5: ${GROQ_API_KEY_5:-}
+      GROQ_API_KEY_6: ${GROQ_API_KEY_6:-}
+      GROQ_API_KEY_7: ${GROQ_API_KEY_7:-}
+      GROQ_API_KEY_8: ${GROQ_API_KEY_8:-}
+      GROQ_API_KEY_9: ${GROQ_API_KEY_9:-}
+      GROQ_API_KEY_10: ${GROQ_API_KEY_10:-}
     ports:
       # Expose backend directly for debugging / API clients.
       # Remove this in production if you only want access through the frontend proxy.

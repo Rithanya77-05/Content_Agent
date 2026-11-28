@@ -17,7 +17,8 @@ The frontend container runs nginx, which:
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `OPENAI_API_KEY` | ✅ | — | OpenAI API key |
+| `GROQ_API_KEY` | For generation | — | Groq API key |
+| `GROQ_API_KEY_1`–`GROQ_API_KEY_10` | No | — | Optional extra Groq keys, tried in order when rate limited |
 | `APP_NAME` | No | `Autonomous Content Studio` | Application name |
 | `APP_VERSION` | No | `0.1.0` | Application version |
 | `LOG_LEVEL` | No | `INFO` | Uvicorn log level |
@@ -33,7 +34,7 @@ The frontend container runs nginx, which:
 
 ```bash
 cp .env.example .env
-# Edit .env and set OPENAI_API_KEY
+# Edit .env and set GROQ_API_KEY
 ```
 
 ### 2. Build and start
@@ -67,7 +68,7 @@ cp .env.example .env
 Edit `.env`:
 
 ```
-OPENAI_API_KEY=sk-...
+GROQ_API_KEY=your-groq-api-key
 VITE_API_BASE_URL=          # keep empty — nginx proxies /api to backend
 FRONTEND_PORT=80
 BACKEND_PORT=8000
@@ -105,7 +106,7 @@ docker compose down
 ```bash
 cd backend
 pip install -r requirements.txt
-export OPENAI_API_KEY=sk-...
+export GROQ_API_KEY=your-groq-api-key
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
@@ -157,7 +158,7 @@ Used by Docker Compose to gate frontend startup on backend readiness.
 - Check backend logs: `docker compose logs backend`
 
 **Backend exits immediately**
-- `OPENAI_API_KEY` may be missing. Check `docker compose logs backend`.
+- The app starts without an API key, but generation requests require `GROQ_API_KEY` (or one of `GROQ_API_KEY_1`–`GROQ_API_KEY_10`). Check `docker compose logs backend`.
 
 **Port already in use**
 - Change `FRONTEND_PORT` or `BACKEND_PORT` in `.env`.

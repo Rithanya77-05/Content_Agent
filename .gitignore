@@ -1,0 +1,27 @@
+# Environment files may contain credentials. Keep only example templates.
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python environments, bytecode, and test/tool caches.
+**/venv/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# Node dependencies and generated build output.
+**/node_modules/
+**/dist/
+**/build/
+
+# Logs, temporary files, and editor/OS artifacts.
+*.log
+logs/
+*.tmp
+*.temp
+*.swp
+*.swo
+.DS_Store
